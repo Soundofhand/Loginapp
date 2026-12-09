@@ -61,12 +61,13 @@
             this.btn_registration_submit.FlatAppearance.BorderColor = System.Drawing.Color.Lime;
             this.btn_registration_submit.FlatAppearance.BorderSize = 0;
             this.btn_registration_submit.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btn_registration_submit.Location = new System.Drawing.Point(258, 318);
+            this.btn_registration_submit.Location = new System.Drawing.Point(83, 318);
             this.btn_registration_submit.Name = "btn_registration_submit";
             this.btn_registration_submit.Size = new System.Drawing.Size(136, 42);
             this.btn_registration_submit.TabIndex = 1;
             this.btn_registration_submit.Text = "Absenden";
             this.btn_registration_submit.UseVisualStyleBackColor = false;
+            this.btn_registration_submit.Click += new System.EventHandler(this.btn_registration_submit_Click_1);
             // 
             // label1
             // 
@@ -125,6 +126,7 @@
             this.txt_registration_password.Name = "txt_registration_password";
             this.txt_registration_password.Size = new System.Drawing.Size(100, 20);
             this.txt_registration_password.TabIndex = 7;
+            this.txt_registration_password.UseSystemPasswordChar = true;
             // 
             // txt_login_username
             // 
@@ -161,6 +163,7 @@
             this.txt_login_password.Name = "txt_login_password";
             this.txt_login_password.Size = new System.Drawing.Size(100, 20);
             this.txt_login_password.TabIndex = 11;
+            this.txt_login_password.UseSystemPasswordChar = true;
             // 
             // btn_login
             // 
@@ -168,7 +171,7 @@
             this.btn_login.FlatAppearance.BorderColor = System.Drawing.Color.Lime;
             this.btn_login.FlatAppearance.BorderSize = 0;
             this.btn_login.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btn_login.Location = new System.Drawing.Point(677, 415);
+            this.btn_login.Location = new System.Drawing.Point(468, 318);
             this.btn_login.Name = "btn_login";
             this.btn_login.Size = new System.Drawing.Size(75, 23);
             this.btn_login.TabIndex = 12;

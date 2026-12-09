@@ -16,23 +16,55 @@ namespace Loginapp
         {
             InitializeComponent();
         }
-        private void btn_registration_submit_Click(object sender, EventArgs e)
+        private void btn_registration_submit_Click_1(object sender, EventArgs e)
         {
             // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen
             vecUserbase newUser = new vecUserbase();
+
             // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck wird durchgeführt
-            newUser.user_name = txt_registration_username.Text;
-            newUser.user_password = txt_registration_password.Text;
+            try
+            {
+                newUser.user_name = txt_registration_username.Text;
+                newUser.user_password = txt_registration_password.Text;
+              
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             // TextBoxen leeren
             txt_registration_username.Clear();
             txt_registration_password.Clear();
 
         }
+
+
         //Wollte hier Login separat machen, aber das ist eigentlihc nicht notwendig, oder?
+        //Doch, ist es, du Beppo. Wie willst du REgistrierung und Login unterscheiden, außerdem sind da 4 Buttons, soll ich jetzt immer link hinschreiben?
+        //Gesagt, getan, soll ich die Komments hier noch entfernen, boss?
+        //Ne lass mal, daraus kann in 10 Jahren irgendwer ein witziges Video machen, das ist doch der Sinn von Kommentaren, oder?
         private void btn_login_Click(object sender, EventArgs e)
         {
+            // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen
+            vecUserbase newUser = new vecUserbase();
 
+            // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck wird durchgeführt
+            try
+            {
+                newUser.user_name = txt_registration_username.Text;
+                newUser.user_password = txt_registration_password.Text;
+            }
+            catch (ArgumentException ex)
+            {
+                MessageBox.Show(ex.Message, "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // TextBoxen leeren
+            txt_registration_username.Clear();
+            txt_registration_password.Clear();
         }
     }
 }

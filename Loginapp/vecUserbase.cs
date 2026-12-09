@@ -11,8 +11,8 @@ namespace Loginapp
     {
         private string _user_name;
         private string _user_password;
-        private string _user_salt;
-        private string _user_password_hash;
+        private byte[] _user_salt;
+        private byte[] _user_password_hash;
 
         // Benutzername: 3 bis 30 Zeichen, nicht leer. Wirft Fehlermeldung an Kopf des Nutzers wenn falsch.
         public string user_name
@@ -54,12 +54,12 @@ namespace Loginapp
         }
 
         // Speichert den bereits generierten Argon2id-Hash
-        public string user_password_hash
+        public byte[] user_password_hash
         {
             get { return _user_password_hash; }
             set
             {
-                if (string.IsNullOrWhiteSpace(value))
+                if (value == null)
                     throw new ArgumentException("Ungültiger Passwort-Hash.");
 
                 _user_password_hash = value;
@@ -67,11 +67,14 @@ namespace Loginapp
         }
 
         // Salt: Wird sowieso von uns generiert und braucht daher keine Validierung.
-        public string user_salt
+        public byte[] user_salt
         {
             get { return _user_salt; }
             set
             {
+                if (value == null || value.Length < 16)
+                    throw new ArgumentException("Internet Fehler in Generierung oder Abruf des Salt-Werts.");
+
                 _user_salt = value;
             }
         }
