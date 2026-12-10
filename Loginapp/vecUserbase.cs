@@ -60,20 +60,21 @@ namespace Loginapp
             set
             {
                 if (value == null)
-                    throw new ArgumentException("Ungültiger Passwort-Hash.");
+                    throw new ArgumentException("Fehler in Generierung des Hashs: ungültiges Format");
 
                 _user_password_hash = value;
             }
         }
 
         // Salt: Wird sowieso von uns generiert und braucht daher keine Validierung.
+        //Ätschibätsch, hab trotzdem eine gecoded
         public byte[] user_salt
         {
             get { return _user_salt; }
             set
             {
                 if (value == null || value.Length < 16)
-                    throw new ArgumentException("Internet Fehler in Generierung oder Abruf des Salt-Werts.");
+                    throw new ArgumentException("Interner Fehler in Generierung oder Abruf des Salt-Werts.");
 
                 _user_salt = value;
             }

@@ -12,6 +12,8 @@ namespace Loginapp
 {
     public partial class Startfenster : Form
     {
+        //Finaly return, true or false, wheter login was sucessful
+        private bool userisloggedin;
         public Startfenster()
         {
             InitializeComponent();
@@ -20,6 +22,7 @@ namespace Loginapp
         {
             // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen
             vecUserbase newUser = new vecUserbase();
+            MySQLcomms helper = new MySQLcomms();
 
             // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck wird durchgeführt
             try
@@ -34,9 +37,12 @@ namespace Loginapp
                 return;
             }
 
+            helper.Registeruser(newUser);
+
             // TextBoxen leeren
             txt_registration_username.Clear();
             txt_registration_password.Clear();
+            
 
         }
 
@@ -49,12 +55,13 @@ namespace Loginapp
         {
             // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen
             vecUserbase newUser = new vecUserbase();
+            MySQLcomms helper = new MySQLcomms();
 
             // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck wird durchgeführt
             try
             {
-                newUser.user_name = txt_registration_username.Text;
-                newUser.user_password = txt_registration_password.Text;
+                newUser.user_name = txt_login_username.Text;
+                newUser.user_password = txt_login_password.Text;
             }
             catch (ArgumentException ex)
             {
@@ -62,9 +69,23 @@ namespace Loginapp
                 return;
             }
 
-            // TextBoxen leeren
-            txt_registration_username.Clear();
-            txt_registration_password.Clear();
+            //User mit Datenbank abgleichen, übernahme von Datenbankeinträgen wenn Matched
+            helper.GetUser(newUser);
+
+            // Textboxen von User Input befreien
+            txt_login_username.Clear();
+            txt_login_password.Clear();
+
+
+            Loginmanager Login = new Loginmanager();
+            userisloggedin = Login.VerifyUser(newUser);
+
+
+        }
+
+        private void bnt_logout_Click(object sender, EventArgs e)
+        {
+            userisloggedin = false;
         }
     }
 }

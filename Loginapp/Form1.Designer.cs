@@ -41,6 +41,7 @@
             this.lbl_right_password = new System.Windows.Forms.Label();
             this.txt_login_password = new System.Windows.Forms.TextBox();
             this.btn_login = new System.Windows.Forms.Button();
+            this.bnt_logout = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // status_text
@@ -179,12 +180,27 @@
             this.btn_login.UseVisualStyleBackColor = false;
             this.btn_login.Click += new System.EventHandler(this.btn_login_Click);
             // 
+            // bnt_logout
+            // 
+            this.bnt_logout.BackColor = System.Drawing.Color.Crimson;
+            this.bnt_logout.FlatAppearance.BorderColor = System.Drawing.Color.Lime;
+            this.bnt_logout.FlatAppearance.BorderSize = 0;
+            this.bnt_logout.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.bnt_logout.Location = new System.Drawing.Point(713, 7);
+            this.bnt_logout.Name = "bnt_logout";
+            this.bnt_logout.Size = new System.Drawing.Size(75, 23);
+            this.bnt_logout.TabIndex = 13;
+            this.bnt_logout.Text = "Logout";
+            this.bnt_logout.UseVisualStyleBackColor = false;
+            this.bnt_logout.Click += new System.EventHandler(this.bnt_logout_Click);
+            // 
             // Startfenster
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Tan;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.bnt_logout);
             this.Controls.Add(this.btn_login);
             this.Controls.Add(this.txt_login_password);
             this.Controls.Add(this.lbl_right_password);
@@ -220,6 +236,7 @@
         private System.Windows.Forms.Label lbl_right_password;
         private System.Windows.Forms.TextBox txt_login_password;
         private System.Windows.Forms.Button btn_login;
+        private System.Windows.Forms.Button bnt_logout;
     }
 }
 
