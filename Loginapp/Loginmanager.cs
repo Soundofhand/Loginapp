@@ -72,5 +72,19 @@
             return result == 0;
         }
 
+        private DateTime loginstamp = DateTime.MinValue;
+
+        //Stiefelriemen's Stiefelriemen
+        //Reduziert Loginrate um Bruteforce entgegenzutreten. Kann man noch verbessern, aber erstmal reicht es.
+        public bool Loginlockout()
+        {
+            //Hier war ich erst bei DateTime.Now, lokale Zeit ist aber Clientabhängig und kann manipuliert werden- das hab ich selbst natürlich noch nie gemacht.
+            if ((DateTime.UtcNow - loginstamp).TotalSeconds < 10)
+                return true;
+
+            loginstamp = DateTime.UtcNow;
+            return false;
+        }
+
     }
 }

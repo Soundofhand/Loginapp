@@ -78,9 +78,17 @@ namespace Loginapp
 
 
             Loginmanager Login = new Loginmanager();
+            if(Login.Loginlockout())
+            {
+                MessageBox.Show(
+                    "Bitte warten Sie 10 Sekunden, bevor Sie einen erneuten Loginversuch starten!",
+                    "Duplikatsverhinderung",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+                return;
+            }
+
             userisloggedin = Login.VerifyUser(newUser);
-
-
         }
 
         private void bnt_logout_Click(object sender, EventArgs e)
