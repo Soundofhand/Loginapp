@@ -77,12 +77,12 @@ namespace Loginapp
         }
 
         // Funktion takes username, password hash and salt from frontend and inserts them into the database. 
-        public string Registeruser(vecUserbase newUser)
+        public string Registeruser(vecUserbase newUser, Startfenster frm)
         {
             //Reihenfolge?
-            Loginmanager loginhelper = new Loginmanager();
+            Loginmanager loginhelper = new Loginmanager(frm);
             newUser.user_salt= loginhelper.GenerateSalt();
-            loginhelper.Generatehash(newUser.user_password, newUser.user_salt);
+            newUser.user_password_hash=loginhelper.Generatehash(newUser.user_password, newUser.user_salt);
 
             //Simply throwing an error message with MySQL might not work, so I made sure with an exclusice try/catch
             try
@@ -102,13 +102,13 @@ namespace Loginapp
                     {
                         //Username immer noch der Funktionsparameter
                         command.Parameters.AddWithValue(
-                            "@username", newUser.user_name
+                            "username", newUser.user_name
                             );
                         command.Parameters.AddWithValue(
-                            "@userpasshash", newUser.user_password_hash
+                            "userpasshash", newUser.user_password_hash
                            );
                         command.Parameters.AddWithValue(
-                             "@usersalt", newUser.user_salt
+                             "usersalt", newUser.user_salt
                             );
 
                         if (command.ExecuteNonQuery() == 1)

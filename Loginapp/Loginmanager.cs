@@ -1,6 +1,4 @@
-﻿namespace Loginapp
-{
-    using System;
+﻿using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -8,9 +6,20 @@
     using Konscious.Security.Cryptography;
     using System.Text;
     using System.Security.Cryptography;
+    using System.Reflection;
+
+namespace Loginapp
+{
+    
 
     public class Loginmanager 
     {
+
+        Startfenster frm = null;
+        public Loginmanager(Startfenster frm)
+        {
+            this.frm = frm;
+        }
         //Generates the Hash using the Argon2id algorithm, takes the password and salt as input and returns the hash as a byte array, could use configuration file support
         public byte[] Generatehash(string password, byte[] salt)
         {
@@ -52,7 +61,7 @@
             // We have the technology, we can rebuild it.
             byte[] generatedHash = Generatehash(newUser.user_password, newUser.user_salt);
             // Passwort aus dem Objekt überschreiben.
-            newUser.user_password = "baubau123??";
+            //newUser.user_password = "baubau123??";
             GC.Collect();
 
             return CryptographicOperationsCompat(generatedHash, newUser.user_password_hash);
@@ -72,17 +81,17 @@
             return result == 0;
         }
 
-        private DateTime loginstamp = DateTime.MinValue;
+        
 
         //Stiefelriemen's Stiefelriemen
         //Reduziert Loginrate um Bruteforce entgegenzutreten. Kann man noch verbessern, aber erstmal reicht es.
         public bool Loginlockout()
         {
             //Hier war ich erst bei DateTime.Now, lokale Zeit ist aber Clientabhängig und kann manipuliert werden- das hab ich selbst natürlich noch nie gemacht.
-            if ((DateTime.UtcNow - loginstamp).TotalSeconds < 10)
+            if ((DateTime.UtcNow - this.frm.loginstamp).TotalSeconds < 10)
                 return true;
 
-            loginstamp = DateTime.UtcNow;
+            this.frm.loginstamp = DateTime.UtcNow;
             return false;
         }
 

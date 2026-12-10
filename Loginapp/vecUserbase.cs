@@ -39,11 +39,19 @@ namespace Loginapp
                     throw new ArgumentException(
                         "Unvollständige Angaben");
                 }
-        //This patently sucks and is extremely convoluted but i can't think of anything better to do here.
-                if (!value.Any(char.IsUpper) ||
-                    !value.Any(char.IsLower) ||
-                    !value.Any(char.IsDigit) ||
-                    !value.Any(c => !char.IsLetterOrDigit(c)))
+
+                Console.WriteLine(!value.Any(char.IsUpper)+" "+
+                    !value.Any(char.IsLower) + " " +
+                    !value.Any(char.IsDigit) + " " +
+                    !value.Any(c => !char.IsLetterOrDigit(c)));
+                //This patently sucks and is extremely convoluted but i can't think of anything better to do here.
+                if (!
+                    (value.Any(char.IsUpper) &&
+                    value.Any(char.IsLower) &&
+                    value.Any(char.IsDigit) &&
+                    value.Any(c => !char.IsLetterOrDigit(c))
+                    )
+                 )
                 {
                     throw new ArgumentException(
                     "Das Passwort muss Groß- und Kleinbuchstaben, Zahlen und Sonderzeichen enthalten.");

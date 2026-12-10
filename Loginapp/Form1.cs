@@ -12,6 +12,8 @@ namespace Loginapp
 {
     public partial class Startfenster : Form
     {
+        public DateTime loginstamp = DateTime.MinValue;
+
         //Finaly return, true or false, wheter login was sucessful
         private bool userisloggedin;
         public Startfenster()
@@ -29,7 +31,7 @@ namespace Loginapp
             {
                 newUser.user_name = txt_registration_username.Text;
                 newUser.user_password = txt_registration_password.Text;
-                helper.Registeruser(newUser);
+                helper.Registeruser(newUser, this);
             }
             catch (ArgumentException ex)
             {
@@ -77,7 +79,7 @@ namespace Loginapp
             txt_login_password.Clear();
 
 
-            Loginmanager Login = new Loginmanager();
+            Loginmanager Login = new Loginmanager(this);
             if(Login.Loginlockout())
             {
                 MessageBox.Show(
