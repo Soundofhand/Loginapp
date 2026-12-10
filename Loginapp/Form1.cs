@@ -29,7 +29,7 @@ namespace Loginapp
             {
                 newUser.user_name = txt_registration_username.Text;
                 newUser.user_password = txt_registration_password.Text;
-              
+                helper.Registeruser(newUser);
             }
             catch (ArgumentException ex)
             {
@@ -37,7 +37,7 @@ namespace Loginapp
                 return;
             }
 
-            helper.Registeruser(newUser);
+            
 
             // TextBoxen leeren
             txt_registration_username.Clear();
@@ -86,6 +86,11 @@ namespace Loginapp
         private void bnt_logout_Click(object sender, EventArgs e)
         {
             userisloggedin = false;
+            MessageBox.Show(
+                "Wir wünschen Ihnen noch einen schönen Tag.",
+                "Abmeldung erfolgreich",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
         }
     }
 }

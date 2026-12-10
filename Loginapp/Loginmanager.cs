@@ -12,7 +12,7 @@
     public class Loginmanager 
     {
         //Generates the Hash using the Argon2id algorithm, takes the password and salt as input and returns the hash as a byte array, could use configuration file support
-        public static byte[] Generatehash(string password, byte[] salt)
+        public byte[] Generatehash(string password, byte[] salt)
         {
 
             byte[] passwordarray = Encoding.UTF8.GetBytes(password);
@@ -31,7 +31,7 @@
             }
         }
         //Generates random salt, Argon2 does not have this function- sadly. Can Adjust bytenumber for a more complex salt
-        public static byte[] GenerateSalt()
+        public byte[] GenerateSalt()
             {
             //Bitte 16 Sitze für unsere Zeichen reservieren
                 byte[] randomsalt = new byte[16];

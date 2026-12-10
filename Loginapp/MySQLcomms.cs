@@ -8,7 +8,7 @@ namespace Loginapp
     public class MySQLcomms
     {
 //Standartisierte Connection-String für die Verbindung zur MySQL-Datenbank, wird in einer Konfigurationsdatei anpassbar gemacht werden
-        private readonly string connectionString =
+        private string connectionString =
             "Server=localhost;" +
             "Database=Userbase;" +
             "Uid=root;" +
@@ -25,10 +25,6 @@ namespace Loginapp
         //Needs the Parameter from Frontend, Nullcheck maybe superfluous, because vecUserbase checks for it
         public vecUserbase GetUser(vecUserbase newUser)
         {
-            /*
-             * if (string.IsNullOrWhiteSpace(user_name))
-                return null;
-            */
 
         // Using ist hier elegant, weil es die Verbindung automatisch schließt, auch wenn eine Exception auftritt.
             using (MySqlConnection connection = GetConnection())
@@ -83,41 +79,66 @@ namespace Loginapp
         // Funktion takes username, password hash and salt from frontend and inserts them into the database. 
         public string Registeruser(vecUserbase newUser)
         {
-            using (MySqlConnection connection = GetConnection())
+            //Reihenfolge?
+            Loginmanager loginhelper = new Loginmanager();
+            newUser.user_salt= loginhelper.GenerateSalt();
+            loginhelper.Generatehash(newUser.user_password, newUser.user_salt);
+
+            //Simply throwing an error message with MySQL might not work, so I made sure with an exclusice try/catch
+            try
             {
-                connection.Open();
-
-                string registration_query = @"
-                    INSERT INTO Users (user_Name, user_Passhash, user_Salt)
-                    VALUES (@username, @userpasshash, @usersalt);";
-
-
-                //Erneut parametisiert, um SQL-Injection zu verhindern, nicht weil ich vergessen habe, dass Variablen direkt in die MySQL-Abfrage schreiben kann.
-                using (MySqlCommand command =
-                       new MySqlCommand(registration_query, connection))
+                using (MySqlConnection connection = GetConnection())
                 {
-                    //Username immer noch der Funktionsparameter
-                    command.Parameters.AddWithValue(
-                        "@username", newUser.user_name
-                        );
-                    command.Parameters.AddWithValue(
-                        "@userpasshash", newUser.user_password_hash
-                       );
-                    command.Parameters.AddWithValue(
-                         "@usersalt", newUser.user_salt
-                        );
-                    if (command.ExecuteNonQuery() == 1)
-                    {
-                        return "Benutzer erfolgreich registriert.";
-                    }
-                    else
-                    {
-                        return "Registrierung fehlgeschlagen.";
-                    }
-                }
+                    connection.Open();
 
-                
+                    string registration_query = @"
+                        INSERT INTO Users (user_Name, user_Passhash, user_Salt)
+                        VALUES (@username, @userpasshash, @usersalt);";
+
+
+                    //Erneut parametisiert, um SQL-Injection zu verhindern, nicht weil ich vergessen habe, dass Variablen direkt in die MySQL-Abfrage schreiben kann.
+                    using (MySqlCommand command =
+                           new MySqlCommand(registration_query, connection))
+                    {
+                        //Username immer noch der Funktionsparameter
+                        command.Parameters.AddWithValue(
+                            "@username", newUser.user_name
+                            );
+                        command.Parameters.AddWithValue(
+                            "@userpasshash", newUser.user_password_hash
+                           );
+                        command.Parameters.AddWithValue(
+                             "@usersalt", newUser.user_salt
+                            );
+
+                        if (command.ExecuteNonQuery() == 1)
+                        {
+                            MessageBox.Show("Benutzer erfolgreich registriert.",
+                                "Konto erstellt",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                        }
+                        else
+                        {
+                            MessageBox.Show("Registrierung fehlgeschlagen, undefinierter Fehler",
+                                "Konto konnte nicht erstellt werden",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                        }
+                    }
+                    return null;
+
+
+                }
+            } catch (MySqlException ex)
+            {
+                MessageBox.Show($"Fehler bei der Registrierung: Nutzer bereits vorhanden",
+                    "Ungültige Eingabe",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+                return ex.Message;
             }
+
         }
     }
 }
