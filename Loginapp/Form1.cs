@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -22,11 +21,11 @@ namespace Loginapp
         }
         private void btn_registration_submit_Click_1(object sender, EventArgs e)
         {
-            // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen
+            // Wrapperklasse instanziieren, ich darf nicht einfach vom Typ vecUserbase Werte zuweisen, dazu müsste ich erben, das passt mit meiner Architektur nicht zusammen
             vecUserbase newUser = new vecUserbase();
             MySQLcomms helper = new MySQLcomms();
 
-            // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck wird durchgeführt
+            // Eingaben aus den TextBoxen auslesen, Werte an Setter übergeben, Nullcheck und Formatcheck wird durchgeführt
             try
             {
                 newUser.user_name = txt_registration_username.Text;
